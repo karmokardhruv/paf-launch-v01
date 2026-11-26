@@ -23,6 +23,7 @@ const DOG_HEIGHT = 134.9;
 const IDLE_FRAME_COUNT = 16;
 const IDLE_FRAME_RATE = 30;
 const LANDING_FLASH_SECONDS = 0.14;
+const WALL_RENDER_HEIGHT = WALL.height + 8;
 const CLOUD_START_METERS = 20;
 const CLOUD_EDGE_CAMERA_Y = GROUND - RADIUS - CLOUD_START_METERS * 100 - H / 2;
 // Scale around the planted foot, so the shoes stay on the ground.
@@ -47,6 +48,7 @@ function visibleShoe(point) {
 const path = `${import.meta.env?.BASE_URL ?? '/'}reference-assets/res/raw/`;
 const images = {}, sounds = {};
 let terrain = null;
+let wallSprite = null;
 // Separate transparent cloud sprites in the APK's atlas, in native pixels.
 const cloudRects = [[121,22,56,25], [402,43,46,23], [55,92,39,23],
   [243,103,47,23], [409,175,34,18], [34,201,66,30], [225,210,45,23]];
@@ -136,6 +138,21 @@ function prepareTerrain() {
     if (b > r + 35 && g > r + 20 && b > g + 8) pixels.data[i + 3] = 0;
   }
   layer.putImageData(pixels, 0, 0);
+}
+function prepareWall() {
+  const image = images.object_wall;
+  if (!image) return;
+  const width = 61;
+  const upperRows = 97, baseRows = 26;
+  const verticalScale = 2;
+  const seam = Math.round(WALL.height * upperRows / (upperRows + baseRows) * verticalScale);
+  wallSprite = document.createElement('canvas');
+  wallSprite.width = width;
+  wallSprite.height = WALL_RENDER_HEIGHT * verticalScale;
+  const layer = wallSprite.getContext('2d');
+  // Join the sections on a whole pixel before drawing the wall at fractional camera positions.
+  layer.drawImage(image, 0, 3, width, upperRows, 0, 0, width, seam);
+  layer.drawImage(image, 0, 3 + upperRows, width, baseRows, 0, seam, width, wallSprite.height - seam);
 }
 function drawClouds() {
   if (!images.clouds || camera.y >= CLOUD_EDGE_CAMERA_Y) return;
@@ -238,9 +255,8 @@ function render(flightPose) {
       // The feet sit near row 96 in the 128-pixel cell, below its center.
       sprite('object_chicken', 4, 8, animationTime * 19, 18,
         x, y - CHICKEN.width / 2, CHICKEN.width, CHICKEN.width * 2, object.hit ? -0.4 : 0);
-    } else if (images.object_wall) {
-      ctx.drawImage(images.object_wall, 0, 3, 61, 123,
-        x - WALL.width / 2, y - WALL.height, WALL.width, WALL.height);
+    } else if (wallSprite) {
+      ctx.drawImage(wallSprite, x - WALL.width / 2, y - WALL.height, WALL.width, WALL_RENDER_HEIGHT);
     }
   }
   const x = flightPose.x - camera.x, y = flightPose.y - camera.y;
@@ -387,5 +403,5 @@ Promise.all(names.map((name) => new Promise((resolve) => {
 }))).then(() => {
   for (const name of ['kick_dog', 'bounce_ground', 'bounce_chicken', 'wall_hitting']) sounds[name] = new Audio(`${path}${name}.mp3`);
   state = 'title'; $('play').disabled = false; $('play').textContent = 'PLAY';
-  prepareTerrain(); resize(); updateHud(); requestAnimationFrame(frame);
+  prepareTerrain(); prepareWall(); resize(); updateHud(); requestAnimationFrame(frame);
 });
