@@ -1,0 +1,22 @@
+/node_modules/
+/dist/
+/work/
+/logs/
+/outputs/
+/flashlib/
+*.apk
+*.swf
+*.log
+.env
+.env.*
+
+# Reference assets reserved for features outside the current build.
+/public/reference-assets/res/raw/bone_pickup.png
+/public/reference-assets/res/raw/bounce_super_chicken.mp3
+/public/reference-assets/res/raw/in_game_hud.png
+/public/reference-assets/res/raw/object_super_chicken.png
+/public/reference-assets/res/raw/reactor_dog_flying.png
+/public/reference-assets/res/raw/reactor_object.png
+/public/reference-assets/res/raw/reactor_sound.mp3
+/public/reference-assets/res/raw/rocket_sound.mp3
+/public/reference-assets/res/raw/sprite_draw_line.png

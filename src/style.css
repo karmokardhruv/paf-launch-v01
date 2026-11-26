@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap');
+
+:root { color-scheme: dark; font-family: "Nunito", system-ui, sans-serif; background: #102c42; }
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; display: grid; place-items: center; background: radial-gradient(circle at top, #316b8f, #102c42 65%); }
+button { font: inherit; cursor: pointer; }
+.game-shell { position: relative; width: min(100vw, 1100px, calc(100dvh * 820 / 440)); aspect-ratio: 820 / 440; overflow: hidden; background: #87dcf8; box-shadow: 0 24px 70px rgba(0, 0, 0, .48); user-select: none; }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.game-hud { position: absolute; inset: 18px 22px auto; display: flex; align-items: flex-start; gap: 10px; pointer-events: none; }
+.stat-card { min-width: 116px; padding: 8px 14px 9px; color: #153544; background: rgba(255, 251, 219, .92); border: 3px solid #fff; border-radius: 14px; box-shadow: 0 3px 0 #548667; text-transform: uppercase; line-height: 1; }
+.stat-card span { display: block; margin-bottom: 4px; color: #5c7565; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.stat-card strong { font-family: "Baloo 2", sans-serif; font-size: 22px; }
+.distance { min-width: 144px; }
+.sound-button { margin-left: auto; padding: 11px 14px; color: white; background: #285e6a; border: 3px solid rgba(255,255,255,.82); border-radius: 14px; box-shadow: 0 3px 0 #143947; font-size: 11px; font-weight: 800; letter-spacing: .06em; pointer-events: auto; }
+.start-card, .end-card { position: absolute; top: 50%; left: 50%; width: min(470px, calc(100% - 40px)); padding: 30px 36px 27px; color: #17313d; text-align: center; background: rgba(255, 250, 219, .95); border: 5px solid white; border-radius: 26px; box-shadow: 0 10px 0 rgba(28, 82, 60, .6), 0 22px 55px rgba(6, 39, 52, .42); transform: translate(-50%, -50%); }
+.eyebrow { margin: 0 0 7px; color: #dd6e3f; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+h1, h2 { margin: 0; font-family: "Baloo 2", sans-serif; font-size: clamp(35px, 5vw, 55px); line-height: .98; }
+.start-card > p:not(.eyebrow), .end-card > p:not(.eyebrow) { margin: 16px 0 20px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.start-card button, .end-card button { padding: 12px 30px; color: white; background: #ed7c40; border: 0; border-bottom: 5px solid #aa4a28; border-radius: 13px; font-family: "Baloo 2", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: .04em; }
+.start-card button:active, .end-card button:active { transform: translateY(3px); border-bottom-width: 2px; }
+small { display: block; margin-top: 14px; color: #5f796a; font-weight: 800; }
+.reference-note { position: absolute; right: 16px; bottom: 12px; margin: 0; color: rgba(255, 255, 255, .82); font-size: 10px; font-weight: 800; letter-spacing: .02em; text-shadow: 0 1px 2px #25483c; }
+.is-hidden { display: none; }
+.toolbar { display:flex; gap:6px; margin-left:auto; pointer-events:auto; }
+.toolbar .sound-button { margin:0; }
+.hint { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; padding:10px 16px; border-radius:12px; margin:0; text-align:center; background:#173e4ddd; color:#fff7db; font-size:14px; pointer-events:none; }
+button:disabled { opacity:.6; cursor:wait; }
+button:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+@media (max-width:760px) { .game-hud { inset:10px; gap:5px; } .stat-card { min-width:0; padding:6px 8px; } .stat-card strong { font-size:16px; } .toolbar { gap:3px; } .toolbar .sound-button { padding:8px 5px; font-size:8px; } .hint { font-size:10px; bottom:20px; padding:6px 8px; } .start-card, .end-card { padding:18px 20px; } h1,h2 { font-size:32px; } .start-card > p:not(.eyebrow), .end-card > p:not(.eyebrow) { font-size:12px; margin:10px 0; } }
+@media (max-width: 640px) { .game-hud { inset: 10px 10px auto; gap: 5px; } .stat-card { min-width: 0; padding: 6px 8px; border-width: 2px; border-radius: 10px; } .stat-card span { font-size: 7px; } .stat-card strong { font-size: 15px; } .distance { min-width: 88px; } .sound-button { padding: 8px; border-width: 2px; border-radius: 10px; font-size: 8px; } .reference-note { left: 10px; right: auto; max-width: 260px; font-size: 8px; } .start-card, .end-card { padding: 23px 22px 20px; border-width: 4px; } }
+@media (max-width:640px) { .toolbar { position:absolute; top:48px; right:0; } .start-card,.end-card { padding:10px 14px; border-radius:16px; } h1,h2 { font-size:25px; } .eyebrow { font-size:8px; } .start-card > p:not(.eyebrow), .end-card > p:not(.eyebrow) { font-size:10px; margin:7px 0; } .start-card button,.end-card button { padding:5px 19px; font-size:16px; } small { font-size:9px; margin-top:6px; } }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#86dcff" />
+    <title>Paf Launch — V01</title>
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="Paf Launch game canvas"></canvas>
+      <section class="game-hud" aria-live="polite">
+        <div class="stat-card distance"><span>Distance</span><strong id="distance">0 m</strong></div>
+        <div class="stat-card"><span>Altitude</span><strong id="altitude">0 m</strong></div>
+        <div class="stat-card"><span>Speed</span><strong id="speed">0 km/h</strong></div>
+        <div class="toolbar">
+          <button id="pause" class="sound-button" type="button">PAUSE</button>
+          <button id="restart" class="sound-button" type="button">RESTART</button>
+          <button id="sound" class="sound-button" type="button" aria-label="Toggle sound">SOUND: ON</button>
+        </div>
+      </section>
+      <section id="start-card" class="start-card">
+        <p class="eyebrow">PAF LE CHIEN · CLASSIC</p>
+        <h1>Kick for distance.</h1>
+        <p>Grab Jim’s shoe, pull his leg back, then swing up and right into Paf. The faster the swing, the farther he flies. Turkeys boost your flight. Watch out for walls!</p>
+        <button id="play" type="button" disabled>LOADING…</button>
+        <small>Mouse or touch · R restarts · Space pauses</small>
+      </section>
+      <section id="end-card" class="end-card is-hidden" aria-live="polite">
+        <p class="eyebrow">RUN COMPLETE</p>
+        <h2 id="end-title">Nice flight.</h2>
+        <p id="end-score">0 m</p>
+        <p id="run-details"></p>
+        <button id="retry" type="button">KICK AGAIN</button>
+        <small>Best: <span id="best-score">0 m</span></small>
+      </section>
+      <p id="hint" class="hint is-hidden"></p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
